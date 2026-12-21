@@ -1,0 +1,24 @@
+# Compiled Quake II engine and modules
+engine/quake2/build-*/
+engine/quake2/quake2
+engine/quake2/ref_gl.so
+engine/quake2/ref_soft.so
+engine/quake2/ref_gl.dylib
+engine/quake2/ref_soft.dylib
+engine/quake2/baseq2/*.so
+engine/quake2/baseq2/*.dylib
+engine/quake2/xatrix/*.so
+engine/quake2/xatrix/*.dylib
+engine/quake2/rogue/*.so
+engine/quake2/rogue/*.dylib
+
+# Quake II copyrighted game data: never commit proprietary PAKs or user data
+*.pak
+engine/quake2/baseq2/config.cfg
+engine/quake2/baseq2/save/
+engine/quake2/screenshots/
+
+# Future Android build outputs
+build/
+*.apk
+*.aab

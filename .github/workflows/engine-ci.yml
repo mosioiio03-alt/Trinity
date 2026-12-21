@@ -1,0 +1,46 @@
+name: Trinity engine CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trinity-engine-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-build:
+    name: Linux x86_64 · Quake II engine
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential pkg-config libsdl2-dev zlib1g-dev libgl1-mesa-dev
+
+      - name: Build engine, renderers and game modules
+        run: make -C engine/quake2 -j"$(nproc)"
+
+      - name: Publish build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: trinity-engine-linux-x86_64
+          if-no-files-found: error
+          path: |
+            engine/quake2/quake2
+            engine/quake2/ref_gl.so
+            engine/quake2/ref_soft.so
+            engine/quake2/baseq2/game.so
+            engine/quake2/xatrix/game.so
+            engine/quake2/rogue/game.so

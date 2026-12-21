@@ -36,9 +36,10 @@ cd engine/quake2
 - Вендорный Quake II 3.21 engine source и современный SDL2-слой.
 - Переименование окна в `TRINITY 3030` для OpenGL- и software-рендереров.
 - Linux CI-сборка с артефактами.
-- Основа для следующего шага: собственный game module `TRINITY`, затем ресурсы total conversion, меню, обновление рендеринга и Android-порт.
+- Экспериментальный Android APK с raycaster, touchscreen controls, тремя волнами и CI-сборкой; интеграция с Quake II движком остаётся следующим шагом.
+- Дальнейшая разработка: собственный game module `TRINITY`, ресурсы total conversion, затем улучшение рендеринга и Android platform layer для Q2.
 
-Это стартовая сборочная основа, не готовая игра и пока не APK. Android/сенсорное управление — отдельный следующий этап: текущий SDL2-порт поддерживает настольные Linux/macOS, а сборка Android потребует Android platform layer, SDK/NDK и отдельного workflow.
+В репозитории теперь есть установочный debug APK-прототип для Android. Он реализован отдельным нативным Java raycaster с сенсорным управлением и тремя волнами; он **пока не встраивает SDL/Quake II engine**. Параллельно текущая кодовая база Quake II собирается для Linux/macOS. Интеграция именно Quake II SDL-движка с Android — следующий этап, не часть этого APK.
 
 ## Лицензии и исходники
 

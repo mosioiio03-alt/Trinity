@@ -44,3 +44,45 @@ jobs:
             engine/quake2/baseq2/game.so
             engine/quake2/xatrix/game.so
             engine/quake2/rogue/game.so
+
+  android-apk:
+    name: Android · TRINITY 3030 APK
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android SDK tools
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android 35 platform and build tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Compile Java game
+        run: |
+          mkdir -p android/build/classes android/build/dex
+          javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d android/build/classes android/app/src/main/java/com/trinity3030/mobile/*.java
+
+      - name: Package and sign debug APK
+        run: |
+          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          "$TOOLS/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --min-api 23 --output android/build/dex $(find android/build/classes -name '*.class')
+          "$TOOLS/aapt" package -f -M android/app/src/main/AndroidManifest.xml -I "$ANDROID_HOME/platforms/android-35/android.jar" -F android/build/unsigned.apk
+          (cd android/build/dex && "$TOOLS/aapt" add ../unsigned.apk classes.dex)
+          "$TOOLS/zipalign" -f 4 android/build/unsigned.apk android/build/aligned.apk
+          keytool -genkeypair -noprompt -keystore android/build/debug.keystore -storepass android -keypass android -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          "$TOOLS/apksigner" sign --ks android/build/debug.keystore --ks-pass pass:android --key-pass pass:android --out android/build/TRINITY3030-debug.apk android/build/aligned.apk
+          "$TOOLS/apksigner" verify --verbose android/build/TRINITY3030-debug.apk
+
+      - name: Publish installable APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: trinity-3030-android-apk
+          if-no-files-found: error
+          path: android/build/TRINITY3030-debug.apk

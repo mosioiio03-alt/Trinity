@@ -39,7 +39,7 @@ cd engine/quake2
 - Экспериментальный Android APK с raycaster, touchscreen controls, тремя волнами и CI-сборкой; интеграция с Quake II движком остаётся следующим шагом.
 - Дальнейшая разработка: собственный game module `TRINITY`, ресурсы total conversion, затем улучшение рендеринга и Android platform layer для Q2.
 
-В репозитории теперь есть установочный debug APK-прототип для Android. Он реализован отдельным нативным Java raycaster с сенсорным управлением и тремя волнами; он **пока не встраивает SDL/Quake II engine**. Параллельно текущая кодовая база Quake II собирается для Linux/macOS. Интеграция именно Quake II SDL-движка с Android — следующий этап, не часть этого APK.
+В репозитории теперь есть устанавливаемый debug APK-прототип для Android: [`android/releases/TRINITY3030-debug.apk`](android/releases/TRINITY3030-debug.apk). Он реализован отдельным нативным Java raycaster с сенсорным управлением и тремя волнами; он **пока не встраивает SDL/Quake II engine**. GitHub Actions собирает APK, проверяет подпись и публикует его как артефакт; сборка из push также обновляет APK в текущей ветке. Интеграция именно Quake II SDL-движка с Android — следующий этап, не часть этого APK.
 
 ## Лицензии и исходники
 
